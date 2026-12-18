@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Sort Puzzle: Water Game — Offline Brain Teaser by ZestCore Labs</title>
+  <meta name="description" content="Play Color Sort Puzzle: Water Game offline! Enjoy 3,000+ solvable levels, 20+ unique tube twists (Mystery, Frozen, Bomb, Locked), Daily Challenge, and Endless Survival with no forced ads on Levels 1–9." />
+  <meta property="og:title" content="Color Sort Puzzle: Water Game" />
+  <meta property="og:description" content="Offline water sorting puzzle with 3,000+ solvable levels, Mystery & Bomb tubes, Daily Challenge, and Endless Survival." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://zestcorelabs-source.github.io/colorSorterPuzzle/icon.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Color Sort Puzzle: Water Game",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Puzzle",
+        "softwareVersion": "1.0.2",
+        "author": {
+          "@type": "Organization",
+          "name": "ZestCore Labs"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.zestcorelabs.colorsortpuzzle",
+        "description": "Offline water sorting brain teaser featuring 3,000+ verified solvable levels, 20+ progressive tube twists including Mystery, Frozen, Locked, Countdown Bomb, Bottom-Drain, and Linked Twin tubes, plus Daily Challenge and Endless Survival modes."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Color Sort Puzzle: Water Game playable offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All Campaign levels, Daily Challenge puzzles, and Endless Survival mode work completely offline with no Wi-Fi required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many levels does Color Sort Puzzle have, and are they all solvable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Color Sort Puzzle includes 3,000+ deterministic campaign levels, and every level is solver-verified to be 100% solvable without needing an extra tube."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Mystery (?), Locked, Frozen, and Bomb tubes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mystery (?) layers stay hidden until you pour off the color above them. Locked tubes unseal automatically after you solve the required number of tubes. Frozen tubes thaw after a set number of pours on other tubes. Countdown Bomb tubes must be poured from before their move timer reaches zero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there forced ads right at the start of the game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Levels 1 through 9 have zero forced transition ads so new players can learn and enjoy the game smoothly. Starting from Level 10, transition breaks use Rewarded Interstitial ads that award +15 bonus coins when watched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Endless Survival and Daily Challenge modes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Daily Challenge offers a fresh high-difficulty puzzle every day with a 3x coin reward. Endless Survival challenges you to clear solved tubes across escalating waves for a high score with infinite lives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Coin Quest and Win Streak rewards work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coin Quest rewards you every time you complete 3 campaign levels in a 24-hour cycle, with daily rewards scaling from 50 up to 300 coins. Win Streak tracks consecutive campaign wins without restarting and grants free Hints, Undos, Extra Tubes, Free Spins, or bonus coins every 5 wins."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 56px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: 32px 20px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 28px;
+    }
+    .hero img {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+    .lead { color: #cbd5e1; max-width: 620px; margin: 0 auto 22px; font-size: 1.05rem; }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 1rem;
+    }
+    .cta:hover { opacity: 0.92; }
+    h2 { font-size: 1.35rem; font-weight: 800; margin: 28px 0 14px; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--gold); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .faq details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--text);
+      list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq p { margin-top: 10px; color: #cbd5e1; font-size: 0.94rem; }
+    .privacy {
+      margin-top: 32px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="./icon.png" alt="Color Sort Puzzle: Water Game icon" />
+      <div><span class="badge">OFFLINE PUZZLE GAME • BY ZESTCORE LABS</span></div>
+      <h1>Color Sort Puzzle: Water Game</h1>
+      <p class="lead">
+        A crisp, challenging water sorting brain teaser with 3,000+ solver-verified levels,
+        20+ progressive tube twists, Daily Challenge, Endless Survival, and no forced ads for Levels 1–9.
+      </p>
+      <a
+        class="cta"
+        href="https://play.google.com/store/apps/details?id=com.zestcorelabs.colorsortpuzzle"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ▶ Get it on Google Play
+      </a>
+    </section>
+
+    <h2>Why Players Love Color Sort Puzzle</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🧪 3,000+ Verified Levels</h3>
+        <p>Every campaign level is deterministic and solver-verified so it can always be solved without extra tubes.</p>
+      </div>
+      <div class="card">
+        <h3>❓ 20+ Tube Mechanics</h3>
+        <p>Master Mystery (?), Locked (🔒), Frozen (❄️), Countdown Bomb (💣), Bottom-Drain, Curtain, and Linked Twin tubes.</p>
+      </div>
+      <div class="card">
+        <h3>🔥 Endless Survival &amp; Daily</h3>
+        <p>Play a fresh high-difficulty Daily Challenge for 3× coins or chase high scores in Endless Survival.</p>
+      </div>
+      <div class="card">
+        <h3>📶 100% Offline Playable</h3>
+        <p>No Wi-Fi needed. Play anywhere—progress, Win Streaks, and unlocked tube themes save locally.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Custom Tubes &amp; Themes</h3>
+        <p>Unlock Potion Flasks, Crystal Vials, Neon Cylinders, Crown Flasks, Misty Waterfall, and Alpine Peaks.</p>
+      </div>
+      <div class="card">
+        <h3>🎡 Coin Quest &amp; Wheel of Luck</h3>
+        <p>Complete 3 levels a day for scaling Coin Quest rewards and spin the Wheel of Luck for bonus coins.</p>
+      </div>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <section class="faq">
+      <details open>
+        <summary>Is Color Sort Puzzle: Water Game playable offline?</summary>
+        <p>Yes! All 3,000+ Campaign levels, Daily Challenge puzzles, and Endless Survival mode work completely offline with no Wi-Fi required.</p>
+      </details>
+      <details>
+        <summary>How many levels are in the game, and are they all solvable?</summary>
+        <p>The game includes 3,000+ deterministic campaign levels, and every level is verified by our built-in solver to be 100% solvable without needing +1 Extra Tube.</p>
+      </details>
+      <details>
+        <summary>How do Mystery (?), Locked, Frozen, and Bomb tubes work?</summary>
+        <p>Mystery (?) layers stay hidden until you pour off the color above them. Locked tubes unseal after solving the required number of tubes. Frozen tubes thaw after a set number of pours elsewhere, and Countdown Bomb tubes must be poured from before their timer hits zero.</p>
+      </details>
+      <details>
+        <summary>Are there forced ads right when I start playing?</summary>
+        <p>No. Levels 1–9 are completely free of forced transition ads. From Level 10 onward, transition breaks use Rewarded Interstitial ads that award +15 bonus coins when watched.</p>
+      </details>
+      <details>
+        <summary>What are Endless Survival and Daily Challenge modes?</summary>
+        <p>Daily Challenge gives you a special puzzle each day with a 3× coin reward. Endless Survival lets you clear solved tubes across escalating waves with infinite lives.</p>
+      </details>
+      <details>
+        <summary>How do Coin Quest and Win Streak rewards work?</summary>
+        <p>Coin Quest awards scaling daily coins (50 up to 300) when you clear 3 levels in a 24-hour cycle. Win Streak tracks consecutive campaign wins without restarting and awards free boosters, spins, or coins every 5 wins.</p>
+      </details>
+    </section>
+
+    <section id="privacy" class="privacy">
+      <h2 style="margin-top: 0; font-size: 1.1rem;">Privacy Policy Summary</h2>
+      <p>
+        Color Sort Puzzle: Water Game stores your game progress, unlocked cosmetics, and preferences locally on your device.
+        Optional and transition ads are served via Google AdMob (with Google UMP consent dialogs shown where required in the EEA/UK and US).
+        The app does not require an account or collect personal contact information.
+      </p>
+    </section>
+
+    <footer>
+      © 2026 ZestCore Labs • Color Sort Puzzle: Water Game (v1.0.2)
+    </footer>
+  </div>
+</body>
+</html>
